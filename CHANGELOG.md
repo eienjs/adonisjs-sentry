@@ -5,10 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## 1.0.0
+## [v2.0.0](https://github.com/eienjs/adonisjs-sentry/compare/v1.0.0...v2.0.0)
+
+### Commits
+
+- chore: :arrow_up: update dependencies for work with adonisjs v7 [`5b74f24`](https://github.com/eienjs/adonisjs-sentry/commit/5b74f24c333c7da9572121748f6251ff40de8b55)
+- chore: :wrench: update config files for follow latest changes in org [`16bf4bc`](https://github.com/eienjs/adonisjs-sentry/commit/16bf4bca5a63c340867a36984b588eb25ba4fcbc)
+- docs: :memo: update readme with quickstart and support to adonisjs v7 [`e99ae14`](https://github.com/eienjs/adonisjs-sentry/commit/e99ae14cac5d613161f237df30400549c5041aed)
+- chore: :arrow_up: update dependencies [`423d84d`](https://github.com/eienjs/adonisjs-sentry/commit/423d84dceca251e50c06c0d061b55ed72aaceb58)
+- refactor: :recycle: update for generate sentry integration on adonisjs v7 [`3992191`](https://github.com/eienjs/adonisjs-sentry/commit/3992191bd657bf0cc6bf6ebbc523482feed79e0e)
+- build: :ambulance: resolve problems with build generation using tsdown [`2c06ccb`](https://github.com/eienjs/adonisjs-sentry/commit/2c06ccb5aa4133aa01d2c95e978cba7520b571b0)
+- chore: :construction: update husky hook for commitlint [`af1819d`](https://github.com/eienjs/adonisjs-sentry/commit/af1819d4f58a7bcf7d7bc0b802b593f6ce63fa9f)
+- chore: :construction: remove TODO [`76669a7`](https://github.com/eienjs/adonisjs-sentry/commit/76669a7d5c616f22f734d9cb3161c12b7877054c)
+- chore: :memo: update license for support 2026 [`f285916`](https://github.com/eienjs/adonisjs-sentry/commit/f285916dcd855da1c8e68e645e00ff9f3a872252)
+
+## v1.0.0 - 2026-01-09
 
 ### Commits
 
 - chore: :tada: initial commit [`0fbac72`](https://github.com/eienjs/adonisjs-sentry/commit/0fbac727e0dedb8a60e64956a71fe15a28b54f26)
 - chore: :rocket: prepare release version [`6c18ddc`](https://github.com/eienjs/adonisjs-sentry/commit/6c18ddc6454fbdcea05aaa4f71116cc6373d4a9e)
+- chore(release): :tada: 1.0.0 [`898736e`](https://github.com/eienjs/adonisjs-sentry/commit/898736e3d2be857506f1a3aecb62487e0d738077)
 - chore: :green_heart: configure github workflow for quality code and tests [`74c40f7`](https://github.com/eienjs/adonisjs-sentry/commit/74c40f7524eeffc93783a1fd683a3ec481172d0a)
+- chore: :construction_worker: configure tests and add on todo [`1aa2762`](https://github.com/eienjs/adonisjs-sentry/commit/1aa27625aa5af723da758be1b354b07c1f8a4de8)
