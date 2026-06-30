@@ -1,29 +1,36 @@
 import { defineConfig } from 'tsdown';
+import { StaleGuardRecorder } from 'tsdown-stale-guard';
 
-export default defineConfig([
-  {
-    entry: {
-      'index': './index.ts',
-      'types': './src/types.ts',
-      'sentry_middleware': './src/middleware/sentry_middleware.ts',
-      'sentry_provider': './providers/sentry_provider.ts',
-      'commands/*': ['./commands/*.ts'],
-    },
-    outDir: 'build',
-    shims: true,
-    format: ['esm'],
-    target: 'esnext',
-    platform: 'node',
-    exports: {
-      customExports(pkg, _context) {
-        pkg['./commands'] = './build/commands/main.js';
+export default defineConfig({
+  entry: [
+    'index.ts',
+    { types: 'src/types.ts' },
+    { 'middleware/*': 'src/middleware/*.ts' },
+    { 'providers/*': 'providers/*.ts' },
+    { 'commands/*': 'commands/*.ts' },
+  ],
+  outDir: 'build',
+  clean: true,
+  format: ['esm'],
+  minify: 'dce-only',
+  fixedExtension: false,
+  dts: true,
+  target: 'esnext',
+  exports: {
+    customExports(pkg, _context) {
+      pkg['./commands'] = './build/commands/main.js';
 
-        return pkg;
-      },
+      return pkg;
     },
-    unbundle: true,
-    copy: [
-      { from: 'stubs/**/*.stub', to: 'build/stubs', flatten: false },
-    ],
   },
-]);
+  unbundle: true,
+  deps: {
+    skipNodeModulesBundle: true,
+  },
+  copy: [
+    { from: 'stubs/**/*.stub', to: 'build/stubs', flatten: false },
+  ],
+  plugins: [
+    StaleGuardRecorder(),
+  ],
+});
