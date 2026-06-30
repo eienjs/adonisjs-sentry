@@ -9,4 +9,9 @@ export default eienjs({
       parameterProperties: false,
     },
   },
+}).append({
+  files: ['src/middleware/sentry_middleware.ts'],
+  rules: {
+    '@typescript-eslint/require-await': 'off',
+  },
 });
