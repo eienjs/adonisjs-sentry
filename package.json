@@ -2,7 +2,7 @@
   "name": "@eienjs/adonisjs-sentry",
   "type": "module",
   "version": "1.0.0",
-  "packageManager": "pnpm@10.30.3",
+  "packageManager": "pnpm@11.9.0",
   "description": "Sentry service provider for AdonisJS",
   "author": "Fernando Isidro <luffynando@gmail.com>",
   "license": "MIT",
@@ -21,78 +21,57 @@
     "sentry"
   ],
   "exports": {
-    ".": "./build/index.mjs",
-    "./commands/verify_sentry_integration": "./build/commands/verify_sentry_integration.mjs",
-    "./sentry_middleware": "./build/sentry_middleware.mjs",
-    "./sentry_provider": "./build/sentry_provider.mjs",
-    "./types": "./build/types.mjs",
-    "./package.json": "./package.json",
-    "./commands": "./build/commands/main.js"
+    ".": "./build/index.js"
   },
-  "main": "./build/index.mjs",
-  "module": "./build/index.mjs",
-  "types": "./build/index.d.mts",
   "files": [
     "build"
   ],
   "engines": {
-    "node": ">=20.19"
+    "node": ">=24.0.0"
   },
   "scripts": {
     "prepare": "is-in-ci || husky",
-    "changelog": "auto-changelog -p && git add CHANGELOG.md",
+    "changelog": "auto-changelog -u -p",
+    "commitlint": "commitlint --edit",
     "index:commands": "adonis-kit index build/commands",
     "lint": "eslint . --fix",
     "lint:check": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ts-node-maintained/register/esm --enable-source-maps bin/test.ts",
+    "test": "node --import=@poppinss/ts-exec --enable-source-maps bin/test.ts",
     "test:coverage": "c8 pnpm run test",
     "tool:code": "pnpm run lint:check && pnpm run typecheck",
     "tool:build": "pnpm run tool:code && pnpm run test",
-    "prebuild": "pnpm run tool:code",
-    "build": "tsdown --clean --dts",
-    "postbuild": "pnpm run index:commands",
-    "release": "np",
-    "version": "pnpm run build && pnpm run changelog"
+    "build": "tsdown && pnpm run index:commands",
+    "release": "release-it"
   },
   "peerDependencies": {
-    "@adonisjs/core": "^6.19.2"
+    "@adonisjs/core": "^7.3.4"
   },
   "dependencies": {
-    "@sentry/node": "^10.42.0"
+    "@sentry/node": "^10.62.0"
   },
   "devDependencies": {
-    "@adonisjs/assembler": "^7.8.2",
-    "@adonisjs/core": "^6.21.0",
-    "@adonisjs/tsconfig": "^1.4.1",
-    "@commitlint/cli": "^20.4.3",
-    "@commitlint/config-conventional": "^20.4.3",
-    "@eienjs/eslint-config": "^1.10.0",
+    "@adonisjs/assembler": "^8.4.0",
+    "@adonisjs/core": "^7.3.4",
+    "@adonisjs/eslint-plugin": "^2.2.2",
+    "@adonisjs/tsconfig": "^2.0.0",
+    "@commitlint/cli": "^21.1.0",
+    "@commitlint/config-conventional": "^21.1.0",
+    "@eienjs/eslint-config": "^2.1.2",
     "@japa/assert": "^4.2.0",
     "@japa/file-system": "^3.0.0",
     "@japa/runner": "^5.3.0",
-    "@swc/core": "^1.15.18",
-    "@types/node": "^24.11.0",
-    "auto-changelog": "^2.5.0",
+    "@types/node": "^24.13.2",
+    "auto-changelog": "^2.6.0",
     "c8": "^11.0.0",
-    "eslint": "^10.0.2",
-    "eslint-plugin-erasable-syntax-only": "^0.4.0",
+    "eslint": "^10.6.0",
+    "eslint-plugin-erasable-syntax-only": "^0.4.2",
     "husky": "^9.1.7",
     "is-in-ci": "^2.0.0",
-    "np": "^11.0.2",
-    "ts-node-maintained": "^10.9.6",
-    "tsdown": "^0.20.3",
-    "typescript": "^5.9.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "@japa/runner": "$@japa/runner",
-      "eslint": "$eslint",
-      "eslint-json-compat-utils": "^0.2.2"
-    },
-    "onlyBuiltDependencies": [
-      "@swc/core"
-    ]
+    "release-it": "^20.2.1",
+    "tsdown": "^0.22.3",
+    "tsdown-stale-guard": "^0.1.2",
+    "typescript": "^6.0.3"
   },
   "c8": {
     "reporter": [
@@ -100,6 +79,7 @@
       "lcov"
     ],
     "exclude": [
+      "bin/**",
       "tests/**"
     ]
   },
@@ -114,12 +94,39 @@
   },
   "auto-changelog": {
     "template": "keepachangelog",
-    "hideCredit": true
+    "hideCredit": true,
+    "commitLimit": false
   },
-  "np": {
-    "message": "chore(release): :tada: %s",
-    "tag": "latest",
-    "branch": "main",
-    "testScript": "test"
+  "release-it": {
+    "git": {
+      "commit": true,
+      "tag": true,
+      "push": true,
+      "requireCleanWorkingDir": true,
+      "commitMessage": "chore(release): :tada: v${version}",
+      "tagAnnotation": "chore(release): :tada: v${version}"
+    },
+    "github": {
+      "release": true,
+      "web": true,
+      "releaseName": "Release v${version}"
+    },
+    "npm": {
+      "publish": true,
+      "publishPackageManager": "pnpm",
+      "publishArgs": [
+        "--no-git-checks"
+      ]
+    },
+    "hooks": {
+      "before:init": [
+        "pnpm run lint:check",
+        "pnpm run typecheck"
+      ],
+      "after:bump": [
+        "pnpm run build",
+        "pnpm run changelog"
+      ]
+    }
   }
 }
