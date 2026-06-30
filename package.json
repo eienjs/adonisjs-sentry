@@ -21,8 +21,15 @@
     "sentry"
   ],
   "exports": {
-    ".": "./build/index.js"
+    ".": "./build/index.js",
+    "./commands/verify_sentry_integration": "./build/commands/verify_sentry_integration.js",
+    "./middleware/sentry_middleware": "./build/middleware/sentry_middleware.js",
+    "./providers/sentry_provider": "./build/providers/sentry_provider.js",
+    "./types": "./build/types.js",
+    "./package.json": "./package.json",
+    "./commands": "./build/commands/main.js"
   },
+  "types": "build/index.d.ts",
   "files": [
     "build"
   ],

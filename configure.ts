@@ -18,12 +18,12 @@ export async function configure(command: ConfigureCommand): Promise<void> {
   });
 
   await codemods.registerMiddleware('router', [{
-    path: '@eienjs/adonisjs-sentry/sentry_middleware',
+    path: '@eienjs/adonisjs-sentry/middleware/sentry_middleware',
     position: 'before',
   }]);
 
   await codemods.updateRcFile((rcFile) => {
     rcFile.addCommand('@eienjs/adonisjs-sentry/commands');
-    rcFile.addProvider('@eienjs/adonisjs-sentry/sentry_provider');
+    rcFile.addProvider('@eienjs/adonisjs-sentry/providers/sentry_provider');
   });
 }
