@@ -7,10 +7,11 @@ export default class SentryProvider {
   public async boot(): Promise<void> {
     const config = this.app.config.get<SentryConfig>('sentry', {});
 
-    if (config.enabled) {
-      const { Sentry } = await import('../src/sentry.js');
-
-      Sentry.init(config);
+    if (!config.enabled) {
+      return;
     }
+
+    const { Sentry } = await import('../src/sentry.js');
+    Sentry.init(config);
   }
 }
