@@ -5,7 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [v2.0.0](https://github.com/eienjs/adonisjs-sentry/compare/v1.0.0...v2.0.0)
+## [v2.1.0](https://github.com/eienjs/adonisjs-sentry/compare/v2.0.0...v2.1.0)
+
+### Commits
+
+- chore: :arrow_up: update dependencies, pnpm workspace config [`3d4fdb1`](https://github.com/eienjs/adonisjs-sentry/commit/3d4fdb11effa00de44b1070ef35092456c035178)
+
+## [v2.0.0](https://github.com/eienjs/adonisjs-sentry/compare/v1.0.0...v2.0.0) - 2026-06-29
 
 ### Commits
 
@@ -13,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - chore: :wrench: update config files for follow latest changes in org [`16bf4bc`](https://github.com/eienjs/adonisjs-sentry/commit/16bf4bca5a63c340867a36984b588eb25ba4fcbc)
 - docs: :memo: update readme with quickstart and support to adonisjs v7 [`e99ae14`](https://github.com/eienjs/adonisjs-sentry/commit/e99ae14cac5d613161f237df30400549c5041aed)
 - chore: :arrow_up: update dependencies [`423d84d`](https://github.com/eienjs/adonisjs-sentry/commit/423d84dceca251e50c06c0d061b55ed72aaceb58)
+- chore(release): :tada: v2.0.0 [`a2ff711`](https://github.com/eienjs/adonisjs-sentry/commit/a2ff7110d514cfbe798c8a8bbc21222ea4d9fe81)
 - refactor: :recycle: update for generate sentry integration on adonisjs v7 [`3992191`](https://github.com/eienjs/adonisjs-sentry/commit/3992191bd657bf0cc6bf6ebbc523482feed79e0e)
 - build: :ambulance: resolve problems with build generation using tsdown [`2c06ccb`](https://github.com/eienjs/adonisjs-sentry/commit/2c06ccb5aa4133aa01d2c95e978cba7520b571b0)
 - chore: :construction: update husky hook for commitlint [`af1819d`](https://github.com/eienjs/adonisjs-sentry/commit/af1819d4f58a7bcf7d7bc0b802b593f6ce63fa9f)
