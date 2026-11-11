@@ -29,19 +29,7 @@ import { reportException } from '@eienjs/adonisjs-sentry';
 
 export default class HttpExceptionHandler extends ExceptionHandler {
   async report(error: unknown, ctx: HttpContext) {
-    /**
-     * Convert the error to a standardized HTTP error
-     * format that includes status code and error code
-     */
-    const httpError = this.toHttpError(error);
-
-    /**
-     * Only report the error if it passes the shouldReport check,
-     * which verifies it's not in ignoreStatuses or ignoreCodes
-     */
-    if (this.shouldReport(httpError)) {
-      reportException(httpError, ctx);
-    }
+    reportException(error, ctx);
 
     await super.report(error, ctx);
   }
@@ -54,6 +42,8 @@ And not forget to update your `.env` file `SENTRY_DSN` value.
 
 - `dsn` is only required when `enabled` is `true`.
 - The provider initializes Sentry in `register()` and closes it (flushing events) on shutdown. For full auto-instrumentation of third-party modules, initialize Sentry in an early preload file instead and keep the provider (it skips init if already initialized).
+- `reportException(error, ctx)` skips errors matching the ignore lists (`ignoreStatuses`, `ignoreCodes`, `ignoreExceptions`) defined in `config/sentry.ts` (`report.*`). It attaches route, method, request id, params, `error.code`/status tags and the authenticated user id (email/IP only when `dataCollection.userInfo` is not `false`). Events are grouped by Adonis error code (`E_*`) unless `report.fingerprintByCode` is `false`.
+- Set `SENTRY_RELEASE` (e.g. the git commit SHA) and upload source maps with `@sentry/cli sourcemaps upload ./build` so stack traces point to your TypeScript sources.
 - `node ace sentry:verify` flushes the event and exits with code 1 if it could not be delivered.
 
 ## Documentation

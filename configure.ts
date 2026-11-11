@@ -8,11 +8,13 @@ export async function configure(command: ConfigureCommand): Promise<void> {
 
   await codemods.defineEnvVariables({
     SENTRY_DSN: '<your_dsn_url>',
+    SENTRY_RELEASE: '',
   });
 
   await codemods.defineEnvValidations({
     variables: {
       SENTRY_DSN: 'Env.schema.string.optional()',
+      SENTRY_RELEASE: 'Env.schema.string.optional()',
     },
     leadingComment: 'Variables for configuring @eienjs/adonisjs-sentry package',
   });

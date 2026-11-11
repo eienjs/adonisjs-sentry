@@ -20,10 +20,14 @@ export default class SentryProvider {
       return;
     }
 
+    const { enabled: _enabled, report, ...options } = config;
     const { Sentry } = await import('../src/sentry.js');
+    const { configureReporting } = await import('../src/report_exception.js');
+
+    configureReporting(report);
 
     if (!Sentry.isInitialized()) {
-      Sentry.init(config);
+      Sentry.init(options);
     }
   }
 

@@ -84,9 +84,17 @@
       "text",
       "lcov"
     ],
+    "all": true,
+    "include": [
+      "src/**",
+      "providers/**",
+      "commands/**",
+      "configure.ts"
+    ],
     "exclude": [
       "bin/**",
-      "tests/**"
+      "tests/**",
+      "src/types.ts"
     ]
   },
   "commitlint": {

@@ -14,7 +14,14 @@ export default class VerifySentryIntegration extends BaseCommand {
 
   public async run(): Promise<void> {
     const config = await this.app.container.make('config');
-    const sentryConfig = config.get<SentryConfig>('sentry');
+    const sentryConfig = config.get<SentryConfig | undefined>('sentry');
+
+    if (!sentryConfig) {
+      this.logger.error('Missing "config/sentry.ts" file. Run "node ace configure @eienjs/adonisjs-sentry"');
+      this.exitCode = 1;
+
+      return;
+    }
 
     if (!sentryConfig.enabled) {
       this.logger.info('Sentry is disabled');
@@ -24,7 +31,8 @@ export default class VerifySentryIntegration extends BaseCommand {
 
     const { Sentry } = await import('../src/sentry.js');
     if (!Sentry.isInitialized()) {
-      Sentry.init(sentryConfig);
+      const { enabled: _enabled, report: _report, ...options } = sentryConfig;
+      Sentry.init(options);
     }
 
     try {

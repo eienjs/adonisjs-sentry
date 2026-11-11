@@ -22,21 +22,41 @@ const sentryConfig = defineConfig({
   dsn: env.get('SENTRY_DSN'),
 
   /**
+   * The release identifier, used to match events with source maps
+   * @see https://docs.sentry.io/platforms/javascript/guides/node/configuration/releases
+   */
+  release: env.get('SENTRY_RELEASE'),
+
+  /**
    * Additional integrations to use with the Sentry SDK
    * @see https://docs.sentry.io/platforms/javascript/guides/node/configuration/integrations/#available-integrations
    */
   integrations: [],
 
   /**
-   * Do not send personally identifiable information by default
+   * Do not send personally identifiable information (email, IP) by default
+   * @see https://docs.sentry.io/platforms/javascript/guides/node/configuration/options/#dataCollection
    */
-  sendDefaultPii: false,
+  dataCollection: {
+    userInfo: false,
+  },
 
   /**
    * The sample rate of traces to send to Sentry
    * @see https://docs.sentry.io/platforms/javascript/guides/node/configuration/sampling
    */
   tracesSampleRate: 0.2,
+
+  /**
+   * Control which exceptions are reported to Sentry.
+   */
+  report: {
+    ignoreStatuses: [],
+    ignoreCodes: [],
+    ignoreExceptions: [],
+    captureUser: true,
+    fingerprintByCode: true,
+  },
 })
 
 export default sentryConfig

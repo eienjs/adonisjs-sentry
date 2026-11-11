@@ -5,7 +5,7 @@ import { Sentry } from '../sentry.js';
 export default class SentryMiddleware {
   public async handle(ctx: HttpContext, next: NextFn): Promise<unknown> {
     // Isolate the scope per request so data is never shared between requests
-    return Sentry.withIsolationScope(async () => {
+    return Sentry.withIsolationScope(async (scope) => {
       const pattern = ctx.route?.pattern ?? ctx.routeKey ?? 'unknown';
       const name = `${ctx.request.method()} ${pattern}`;
       const activeSpan = Sentry.getActiveSpan();
@@ -15,7 +15,13 @@ export default class SentryMiddleware {
         Sentry.updateSpanName(rootSpan, name);
       }
 
-      Sentry.setTag('route', pattern);
+      scope.setTag('route', pattern);
+      scope.setTransactionName(name);
+
+      const requestId = ctx.request.id();
+      if (requestId) {
+        scope.setTag('request_id', requestId);
+      }
 
       return next();
     });
