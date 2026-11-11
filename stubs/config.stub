@@ -28,6 +28,11 @@ const sentryConfig = defineConfig({
   integrations: [],
 
   /**
+   * Do not send personally identifiable information by default
+   */
+  sendDefaultPii: false,
+
+  /**
    * The sample rate of traces to send to Sentry
    * @see https://docs.sentry.io/platforms/javascript/guides/node/configuration/sampling
    */

@@ -4,13 +4,20 @@ import { Sentry } from '../sentry.js';
 
 export default class SentryMiddleware {
   public async handle(ctx: HttpContext, next: NextFn): Promise<unknown> {
-    const activeSpan = Sentry.getActiveSpan();
-    const rootSpan = activeSpan && Sentry.getRootSpan(activeSpan);
+    // Isolate the scope per request so data is never shared between requests
+    return Sentry.withIsolationScope(async () => {
+      const pattern = ctx.route?.pattern ?? ctx.routeKey ?? 'unknown';
+      const name = `${ctx.request.method()} ${pattern}`;
+      const activeSpan = Sentry.getActiveSpan();
+      const rootSpan = activeSpan && Sentry.getRootSpan(activeSpan);
 
-    if (rootSpan) {
-      Sentry.updateSpanName(rootSpan, ctx.routeKey || 'unknown');
-    }
+      if (rootSpan) {
+        Sentry.updateSpanName(rootSpan, name);
+      }
 
-    return next();
+      Sentry.setTag('route', pattern);
+
+      return next();
+    });
   }
 }

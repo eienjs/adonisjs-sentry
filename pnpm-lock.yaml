@@ -165,10 +165,6 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@sentry/node':
-        specifier: ^10.62.0 || ^11.9.0
-        version: 11.12.0
     devDependencies:
       '@adonisjs/assembler':
         specifier: ^8.6.0
@@ -203,6 +199,9 @@ importers:
       '@poppinss/ts-exec':
         specifier: ^1.5.2
         version: 1.5.2
+      '@sentry/node':
+        specifier: ^11.12.0
+        version: 11.12.0
       '@types/node':
         specifier: ^26.6.6
         version: 26.6.6
@@ -2911,9 +2910,6 @@ packages:
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
-  magic-string@1.4.5:
-    resolution: {integrity: sha512-oLLC2+YvQUfAa+vxoufE/yc1icb87M9iXIRqAoR/2EhE/8cb3SF/+Gi0c2By1B+5Vz2e2vQtUvHiu1+63Znh+w==}
-
   make-dir@4.0.0:
     resolution: {integrity: sha512-hXdUTZYIVOt1Ex//jAQi+wTZZpUpwBj/0QsOzqegb3rGMMeJiSEu5xLHnYfBrRV4RH2+OCSOO95Is/7x1WJ4bw==}
     engines: {node: '>=10'}
@@ -5069,7 +5065,7 @@ snapshots:
       '@sentry/core': 11.12.0
       dotenv: 17.4.2
       glob: 14.0.4
-      magic-string: 1.4.5
+      magic-string: 0.30.21
       oxc-parser: 0.152.0
       sentry: 0.49.0
 
@@ -6580,10 +6576,6 @@ snapshots:
   macos-release@3.5.1: {}
 
   magic-string@0.30.21:
-    dependencies:
-      '@jridgewell/sourcemap-codec': 1.6.0
-
-  magic-string@1.4.5:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 

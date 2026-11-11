@@ -25,7 +25,7 @@ Automatically the command will register the provider and the command included in
 
 ```typescript
 // ... your other imports
-import { Sentry } from '@eienjs/adonisjs-sentry';
+import { reportException } from '@eienjs/adonisjs-sentry';
 
 export default class HttpExceptionHandler extends ExceptionHandler {
   async report(error: unknown, ctx: HttpContext) {
@@ -40,7 +40,7 @@ export default class HttpExceptionHandler extends ExceptionHandler {
      * which verifies it's not in ignoreStatuses or ignoreCodes
      */
     if (this.shouldReport(httpError)) {
-      Sentry.captureException(httpError);
+      reportException(httpError, ctx);
     }
 
     await super.report(error, ctx);
@@ -49,6 +49,12 @@ export default class HttpExceptionHandler extends ExceptionHandler {
 ```
 
 And not forget to update your `.env` file `SENTRY_DSN` value.
+
+## Notes
+
+- `dsn` is only required when `enabled` is `true`.
+- The provider initializes Sentry in `register()` and closes it (flushing events) on shutdown. For full auto-instrumentation of third-party modules, initialize Sentry in an early preload file instead and keep the provider (it skips init if already initialized).
+- `node ace sentry:verify` flushes the event and exits with code 1 if it could not be delivered.
 
 ## Documentation
 

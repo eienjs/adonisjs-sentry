@@ -31,7 +31,14 @@ export default class VerifySentryIntegration extends BaseCommand {
       throw new Error('This is a test exception sent from the sentry adonisjs');
     } catch (error) {
       const eventId = Sentry.captureException(error);
-      this.logger.success(`Event sent with ID: ${eventId}`);
+      const flushed = await Sentry.flush(5000);
+
+      if (flushed) {
+        this.logger.success(`Event sent with ID: ${eventId}`);
+      } else {
+        this.logger.error(`Event ${eventId} could not be flushed before timeout`);
+        this.exitCode = 1;
+      }
     }
   }
 }
