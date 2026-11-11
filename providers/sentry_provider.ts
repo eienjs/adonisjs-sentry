@@ -16,15 +16,16 @@ export default class SentryProvider {
       throw new RuntimeException('Missing "config/sentry.ts" file. Run "node ace configure @eienjs/adonisjs-sentry"');
     }
 
-    if (!config.enabled) {
-      return;
-    }
-
-    const { enabled: _enabled, report, ...options } = config;
-    const { Sentry } = await import('../src/sentry.js');
+    const { enabled, report, ...options } = config;
     const { configureReporting } = await import('../src/report_exception.js');
 
     configureReporting(report);
+
+    if (!enabled) {
+      return;
+    }
+
+    const { Sentry } = await import('../src/sentry.js');
 
     if (!Sentry.isInitialized()) {
       Sentry.init(options);

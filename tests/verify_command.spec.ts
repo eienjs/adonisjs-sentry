@@ -1,8 +1,8 @@
 import { test } from '@japa/runner';
 import VerifySentryIntegration from '../commands/verify_sentry_integration.js';
 import { Sentry } from '../src/sentry.js';
-import { createApp } from '../test_helpers/app.ts';
-import { initFakeSentry, resetSentry } from '../test_helpers/sentry.ts';
+import { createApp } from '../test_helpers/app.js';
+import { initFakeSentry, resetSentry } from '../test_helpers/sentry.js';
 
 test.group('sentry:verify', (group) => {
   group.each.timeout(20_000);
@@ -57,5 +57,24 @@ test.group('sentry:verify', (group) => {
     await command.exec();
 
     assert.isTrue(Sentry.isInitialized());
+  });
+
+  test('fails when event cannot be flushed before timeout', async ({ fs }) => {
+    const { ace } = await createApp(fs.baseUrl, {
+      enabled: true,
+      environment: 'test',
+      dsn: 'https://public@o0.ingest.sentry.io/0',
+      defaultIntegrations: false,
+      transport: () => ({
+        send: () => Promise.resolve({}),
+        flush: () => Promise.resolve(false),
+      }),
+    });
+
+    const command = await ace.create(VerifySentryIntegration, []);
+    await command.exec();
+
+    command.assertFailed();
+    command.assertLogMatches(/could not be flushed before timeout/);
   });
 });

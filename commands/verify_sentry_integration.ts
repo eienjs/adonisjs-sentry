@@ -13,8 +13,7 @@ export default class VerifySentryIntegration extends BaseCommand {
   };
 
   public async run(): Promise<void> {
-    const config = await this.app.container.make('config');
-    const sentryConfig = config.get<SentryConfig | undefined>('sentry');
+    const sentryConfig = this.app.config.get<SentryConfig | undefined>('sentry');
 
     if (!sentryConfig) {
       this.logger.error('Missing "config/sentry.ts" file. Run "node ace configure @eienjs/adonisjs-sentry"');

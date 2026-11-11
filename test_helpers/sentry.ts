@@ -24,11 +24,7 @@ export function initFakeSentry(options: { userInfo?: boolean } = {}): ErrorEvent
 }
 
 export async function resetSentry(): Promise<void> {
-  const client = Sentry.getClient();
-
-  if (client) {
-    await client.close();
+  if (Sentry.isInitialized()) {
+    await Sentry.close();
   }
-
-  Sentry.getCurrentScope().setClient(undefined);
 }

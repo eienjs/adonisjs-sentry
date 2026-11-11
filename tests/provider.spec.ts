@@ -2,8 +2,9 @@ import type { ApplicationService } from '@adonisjs/core/types';
 import type { SentryConfig } from '../src/types.js';
 import { test } from '@japa/runner';
 import SentryProvider from '../providers/sentry_provider.js';
+import { configureReporting, shouldReportToSentry } from '../src/report_exception.js';
 import { Sentry } from '../src/sentry.js';
-import { resetSentry } from '../test_helpers/sentry.ts';
+import { resetSentry } from '../test_helpers/sentry.js';
 
 function fakeApp(config?: SentryConfig): ApplicationService {
   return { config: { get: () => config } } as unknown as ApplicationService;
@@ -11,6 +12,7 @@ function fakeApp(config?: SentryConfig): ApplicationService {
 
 test.group('SentryProvider', (group) => {
   group.each.teardown(async () => {
+    configureReporting();
     await resetSentry();
   });
 
@@ -18,9 +20,15 @@ test.group('SentryProvider', (group) => {
     await assert.rejects(() => new SentryProvider(fakeApp()).register(), /config\/sentry\.ts/);
   });
 
-  test('does nothing when disabled', async ({ assert }) => {
-    await new SentryProvider(fakeApp({ enabled: false, environment: 'test' })).register();
+  test('configures reporting options without initializing Sentry when disabled', async ({ assert }) => {
+    await new SentryProvider(fakeApp({
+      enabled: false,
+      environment: 'test',
+      report: { ignoreStatuses: [404] },
+    })).register();
+
     assert.isFalse(Sentry.isInitialized());
+    assert.isFalse(shouldReportToSentry(Object.assign(new Error('not found'), { status: 404 })));
   });
 
   test('initializes Sentry without leaking package-only options', async ({ assert }) => {

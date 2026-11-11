@@ -3,8 +3,8 @@ import type { ExceptionConstructor, SentryReportOptions } from './types.js';
 import { Sentry } from './sentry.js';
 
 interface ResolvedReportOptions {
-  ignoreStatuses: number[];
-  ignoreCodes: string[];
+  ignoreStatuses: Set<number>;
+  ignoreCodes: Set<string>;
   ignoreExceptions: ExceptionConstructor[];
   captureUser: boolean;
   fingerprintByCode: boolean;
@@ -14,8 +14,8 @@ let reportOptions: ResolvedReportOptions = createReportOptions();
 
 function createReportOptions(options: SentryReportOptions = {}): ResolvedReportOptions {
   return {
-    ignoreStatuses: options.ignoreStatuses ?? [],
-    ignoreCodes: options.ignoreCodes ?? [],
+    ignoreStatuses: new Set(options.ignoreStatuses),
+    ignoreCodes: new Set(options.ignoreCodes),
     ignoreExceptions: options.ignoreExceptions ?? [],
     captureUser: options.captureUser ?? true,
     fingerprintByCode: options.fingerprintByCode ?? true,
@@ -43,7 +43,7 @@ function readError(error: unknown): { status?: number; code?: string } {
 
   return {
     status: typeof status === 'number' ? status : undefined,
-    code: typeof code === 'string' ? code : undefined,
+    code: typeof code === 'string' && code.length > 0 ? code : undefined,
   };
 }
 
@@ -55,11 +55,11 @@ function readError(error: unknown): { status?: number; code?: string } {
 export function shouldReportToSentry(error: unknown): boolean {
   const { status = 500, code } = readError(error);
 
-  if (reportOptions.ignoreStatuses.includes(status)) {
+  if (reportOptions.ignoreStatuses.has(status)) {
     return false;
   }
 
-  if (code && reportOptions.ignoreCodes.includes(code)) {
+  if (code && reportOptions.ignoreCodes.has(code)) {
     return false;
   }
 
@@ -78,7 +78,7 @@ function resolveUser(ctx: HttpContext): Sentry.User | undefined {
     return undefined;
   }
 
-  const sendPii = Sentry.getClient()?.getOptions().dataCollection?.userInfo !== false;
+  const sendPii = Sentry.getClient()?.getDataCollectionOptions().userInfo ?? false;
 
   return {
     id: String(user.id),
@@ -108,14 +108,19 @@ export function reportException(error: unknown, ctx?: HttpContext): string | und
       }
     }
 
-    if (status) {
+    if (status !== undefined) {
       scope.setTag('http.status_code', String(status));
     }
 
     if (ctx) {
+      const route = ctx.route?.pattern ?? ctx.routeKey;
+      const pattern = route ?? 'unknown';
+      const method = ctx.request.method();
       const requestId = ctx.request.id();
-      scope.setTag('route', ctx.route?.pattern ?? 'unknown');
-      scope.setTag('http.method', ctx.request.method());
+
+      scope.setTag('route', pattern);
+      scope.setTag('http.method', method);
+      scope.setTransactionName(`${method} ${pattern}`);
 
       if (requestId) {
         scope.setTag('request_id', requestId);
@@ -123,8 +128,8 @@ export function reportException(error: unknown, ctx?: HttpContext): string | und
 
       scope.setContext('request', {
         url: ctx.request.url(true),
-        method: ctx.request.method(),
-        route: ctx.route?.pattern,
+        method,
+        route,
         params: ctx.params,
       });
 
