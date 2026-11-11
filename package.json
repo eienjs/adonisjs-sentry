@@ -142,5 +142,10 @@
         "pnpm run changelog"
       ]
     }
+  },
+  "eienjs": {
+    "title": "Sentry",
+    "icon": "i-tabler-brand-sentry",
+    "category": "adonisjs"
   }
 }
